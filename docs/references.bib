@@ -1,0 +1,267 @@
+% References for the algorithms, datasets and tools in this repository.
+% Grouped by where they show up in the code.
+
+% ---------------------------------------------------------------------------
+% Survey / evaluation methodology  (bench/metrics.py, bench/runner.py)
+% ---------------------------------------------------------------------------
+
+@article{scharstein2002taxonomy,
+  author    = {Scharstein, Daniel and Szeliski, Richard},
+  title     = {A Taxonomy and Evaluation of Dense Two-Frame Stereo Correspondence Algorithms},
+  journal   = {International Journal of Computer Vision},
+  volume    = {47},
+  number    = {1-3},
+  pages     = {7--42},
+  year      = {2002},
+  doi       = {10.1023/A:1014573219977}
+}
+
+@inproceedings{scharstein2014middlebury,
+  author    = {Scharstein, Daniel and Hirschm{\"u}ller, Heiko and Kitajima, York and
+               Krathwohl, Greg and Ne{\v{s}}i{\'c}, Nera and Wang, Xi and Westling, Porter},
+  title     = {High-Resolution Stereo Datasets with Subpixel-Accurate Ground Truth},
+  booktitle = {Pattern Recognition (GCPR 2014)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8753},
+  pages     = {31--42},
+  publisher = {Springer},
+  year      = {2014},
+  doi       = {10.1007/978-3-319-11752-2_3}
+}
+
+@article{hamid2022survey,
+  author  = {Hamid, Mohd Saad and Abd Manap, NurulFajar and Hamzah, Rostam Affendi and Kadmin, Ahmad Fauzan},
+  title   = {Stereo Matching Algorithm Based on Deep Learning: A Survey},
+  journal = {Journal of King Saud University -- Computer and Information Sciences},
+  volume  = {34},
+  number  = {5},
+  pages   = {1663--1673},
+  year    = {2022},
+  doi     = {10.1016/j.jksuci.2020.08.011}
+}
+
+% ---------------------------------------------------------------------------
+% Matching costs  (bench/algorithms/scratch.py, torch_impl.py)
+% ---------------------------------------------------------------------------
+
+@inproceedings{zabih1994census,
+  author    = {Zabih, Ramin and Woodfill, John},
+  title     = {Non-parametric Local Transforms for Computing Visual Correspondence},
+  booktitle = {Computer Vision -- ECCV '94},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {801},
+  pages     = {151--158},
+  publisher = {Springer},
+  year      = {1994},
+  doi       = {10.1007/BFb0028345}
+}
+
+@article{birchfield1998pixel,
+  author  = {Birchfield, Stan and Tomasi, Carlo},
+  title   = {A Pixel Dissimilarity Measure That Is Insensitive to Image Sampling},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {20},
+  number  = {4},
+  pages   = {401--406},
+  year    = {1998},
+  doi     = {10.1109/34.677269}
+}
+
+@article{hirschmuller2009evaluation,
+  author  = {Hirschm{\"u}ller, Heiko and Scharstein, Daniel},
+  title   = {Evaluation of Stereo Matching Costs on Images with Radiometric Differences},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {31},
+  number  = {9},
+  pages   = {1582--1599},
+  year    = {2009},
+  doi     = {10.1109/TPAMI.2008.221}
+}
+
+% ---------------------------------------------------------------------------
+% Aggregation / optimisation  (SGM, scanline DP, Potts model)
+% ---------------------------------------------------------------------------
+
+@article{hirschmuller2008sgm,
+  author  = {Hirschm{\"u}ller, Heiko},
+  title   = {Stereo Processing by Semiglobal Matching and Mutual Information},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {30},
+  number  = {2},
+  pages   = {328--341},
+  year    = {2008},
+  doi     = {10.1109/TPAMI.2007.1166}
+}
+
+@article{ohta1985dp,
+  author  = {Ohta, Yuichi and Kanade, Takeo},
+  title   = {Stereo by Intra- and Inter-Scanline Search Using Dynamic Programming},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {PAMI-7},
+  number  = {2},
+  pages   = {139--154},
+  year    = {1985},
+  doi     = {10.1109/TPAMI.1985.4767639}
+}
+
+@article{boykov2001graphcuts,
+  author  = {Boykov, Yuri and Veksler, Olga and Zabih, Ramin},
+  title   = {Fast Approximate Energy Minimization via Graph Cuts},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {23},
+  number  = {11},
+  pages   = {1222--1239},
+  year    = {2001},
+  doi     = {10.1109/34.969114}
+}
+
+% ---------------------------------------------------------------------------
+% Validation  (left-right consistency check)
+% ---------------------------------------------------------------------------
+
+@article{fua1993parallel,
+  author  = {Fua, Pascal},
+  title   = {A Parallel Stereo Algorithm That Produces Dense Depth Maps and Preserves Image Features},
+  journal = {Machine Vision and Applications},
+  volume  = {6},
+  number  = {1},
+  pages   = {35--49},
+  year    = {1993},
+  doi     = {10.1007/BF01212430}
+}
+
+% ---------------------------------------------------------------------------
+% OpenCV matchers and filters  (bench/algorithms/opencv_classical.py)
+% ---------------------------------------------------------------------------
+
+@inproceedings{konolige1998smallvision,
+  author    = {Konolige, Kurt},
+  title     = {Small Vision Systems: Hardware and Implementation},
+  booktitle = {Robotics Research: The Eighth International Symposium},
+  pages     = {203--212},
+  publisher = {Springer},
+  year      = {1998},
+  doi       = {10.1007/978-1-4471-1580-9_19}
+}
+
+@article{min2014fgs,
+  author  = {Min, Dongbo and Choi, Sunghwan and Lu, Jiangbo and Ham, Bumsub and Sohn, Kwanghoon and Do, Minh N.},
+  title   = {Fast Global Image Smoothing Based on Weighted Least Squares},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {23},
+  number  = {12},
+  pages   = {5638--5653},
+  year    = {2014},
+  doi     = {10.1109/TIP.2014.2366600}
+}
+
+@article{farbman2008wls,
+  author  = {Farbman, Zeev and Fattal, Raanan and Lischinski, Dani and Szeliski, Richard},
+  title   = {Edge-Preserving Decompositions for Multi-Scale Tone and Detail Manipulation},
+  journal = {ACM Transactions on Graphics (Proc. SIGGRAPH)},
+  volume  = {27},
+  number  = {3},
+  pages   = {67:1--67:10},
+  year    = {2008},
+  doi     = {10.1145/1360612.1360666}
+}
+
+@article{lhuillier2002quasidense,
+  author  = {Lhuillier, Maxime and Quan, Long},
+  title   = {Match Propagation for Image-Based Modeling and Rendering},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {24},
+  number  = {8},
+  pages   = {1140--1146},
+  year    = {2002},
+  doi     = {10.1109/TPAMI.2002.1023810}
+}
+
+@article{bradski2000opencv,
+  author  = {Bradski, Gary},
+  title   = {The {OpenCV} Library},
+  journal = {Dr. Dobb's Journal of Software Tools},
+  year    = {2000}
+}
+
+% ---------------------------------------------------------------------------
+% Learned stereo  (bench/algorithms/learned.py)
+% ---------------------------------------------------------------------------
+
+@inproceedings{lipson2021raftstereo,
+  author    = {Lipson, Lahav and Teed, Zachary and Deng, Jia},
+  title     = {{RAFT-Stereo}: Multilevel Recurrent Field Transforms for Stereo Matching},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  pages     = {218--227},
+  year      = {2021},
+  doi       = {10.1109/3DV53792.2021.00032}
+}
+
+@inproceedings{teed2020raft,
+  author    = {Teed, Zachary and Deng, Jia},
+  title     = {{RAFT}: Recurrent All-Pairs Field Transforms for Optical Flow},
+  booktitle = {Computer Vision -- ECCV 2020},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12347},
+  pages     = {402--419},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-58536-5_24}
+}
+
+@inproceedings{mayer2016sceneflow,
+  author    = {Mayer, Nikolaus and Ilg, Eddy and H{\"a}usser, Philip and Fischer, Philipp and
+               Cremers, Daniel and Dosovitskiy, Alexey and Brox, Thomas},
+  title     = {A Large Dataset to Train Convolutional Networks for Disparity, Optical Flow, and Scene Flow Estimation},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {4040--4048},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.438}
+}
+
+@article{zbontar2016stereo,
+  author  = {\v{Z}bontar, Jure and LeCun, Yann},
+  title   = {Stereo Matching by Training a Convolutional Neural Network to Compare Image Patches},
+  journal = {Journal of Machine Learning Research},
+  volume  = {17},
+  number  = {65},
+  pages   = {1--32},
+  year    = {2016}
+}
+
+% ---------------------------------------------------------------------------
+% Synthetic training images  (bench/synth/materials.py)
+% ---------------------------------------------------------------------------
+
+@inproceedings{perlin1985noise,
+  author    = {Perlin, Ken},
+  title     = {An Image Synthesizer},
+  booktitle = {Proceedings of SIGGRAPH '85},
+  journal   = {ACM SIGGRAPH Computer Graphics},
+  volume    = {19},
+  number    = {3},
+  pages     = {287--296},
+  year      = {1985},
+  doi       = {10.1145/325165.325247}
+}
+
+@book{mandelbrot1982fractal,
+  author    = {Mandelbrot, Benoit B.},
+  title     = {The Fractal Geometry of Nature},
+  publisher = {W. H. Freeman},
+  address   = {San Francisco},
+  year      = {1982}
+}
+
+% ---------------------------------------------------------------------------
+% Background textbook
+% ---------------------------------------------------------------------------
+
+@book{szeliski2022cv,
+  author    = {Szeliski, Richard},
+  title     = {Computer Vision: Algorithms and Applications},
+  edition   = {2nd},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-030-34372-9}
+}

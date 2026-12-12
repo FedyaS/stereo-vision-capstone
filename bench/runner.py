@@ -157,16 +157,23 @@ def run_benchmark(
     config: RunConfig | None = None,
     *,
     verbose: bool = True,
-) -> tuple[list[CellResult], Path]:
+    into: Path | None = None,
+):
     """Run the full grid and write results to a timestamped folder.
 
-    Returns the cell results and the output directory.
+    With ``into``, the cells are added to that existing run instead: its
+    ``results.csv`` keeps every row except those of the algorithms re-run
+    here, which are replaced. Returns ``(table, out_dir)`` where the table is
+    the full results dataframe of the folder.
     """
     config = config or RunConfig()
     set_thread_limit(config.threads)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    out_dir = Path(config.out_dir) / stamp
+    if into is not None:
+        out_dir = Path(into)
+    else:
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        out_dir = Path(config.out_dir) / stamp
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "maps").mkdir(exist_ok=True)
     (out_dir / "figures").mkdir(exist_ok=True)
@@ -206,10 +213,10 @@ def run_benchmark(
                 )
 
     elapsed = time.perf_counter() - t_start
-    _write_raw(results, config, out_dir, elapsed)
+    table = _write_raw(results, config, out_dir, elapsed, append=into is not None)
     if verbose:
         print(f"\nRan {total} cells in {elapsed:.1f}s -> {out_dir}")
-    return results, out_dir
+    return table, out_dir
 
 
 # --------------------------------------------------------------------------
@@ -262,13 +269,37 @@ def _save_disparity_png(disp: np.ndarray, pair: StereoPair, path: Path) -> None:
 
 
 def _write_raw(
-    results: list[CellResult], config: RunConfig, out_dir: Path, elapsed: float
-) -> None:
+    results: list[CellResult], config: RunConfig, out_dir: Path, elapsed: float,
+    *, append: bool = False,
+):
     import pandas as pd
 
     rows = [c.row() for c in results]
     df = pd.DataFrame(rows)
+    old_meta: dict[str, Any] = {}
+    if append:
+        csv_path = out_dir / "results.csv"
+        if csv_path.exists():
+            old = pd.read_csv(csv_path)
+            new_algos = set(df["algorithm"]) if not df.empty else set()
+            old = old[~old["algorithm"].isin(new_algos)]
+            df = pd.concat([old, df], ignore_index=True)
+        if (out_dir / "run.json").exists():
+            old_meta = json.loads((out_dir / "run.json").read_text())
     df.to_csv(out_dir / "results.csv", index=False)
+
+    if append and old_meta:
+        meta = old_meta
+        meta.setdefault("appended", []).append({
+            "created_utc": datetime.now(timezone.utc).isoformat(),
+            "elapsed_s": round(elapsed, 2),
+            "algorithms": sorted({c.algorithm for c in results}),
+            "config": config.as_dict(),
+        })
+        meta["n_cells"] = int(len(df))
+        meta["n_ok"] = int((df["status"] == "ok").sum())
+        (out_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str))
+        return df
 
     meta = {
         "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -279,3 +310,4 @@ def _write_raw(
         "n_ok": int(sum(c.status == "ok" for c in results)),
     }
     (out_dir / "run.json").write_text(json.dumps(meta, indent=2, default=str))
+    return df

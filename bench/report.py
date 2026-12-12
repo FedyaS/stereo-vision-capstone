@@ -81,6 +81,9 @@ def _style(ax) -> None:
 def to_dataframe(results: Sequence[CellResult]):
     import pandas as pd
 
+    # An appended run hands over the merged table directly.
+    if isinstance(results, pd.DataFrame):
+        return results
     return pd.DataFrame([c.row() for c in results])
 
 

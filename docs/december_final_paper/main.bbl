@@ -1,0 +1,153 @@
+\begin{thebibliography}{10}
+
+\bibitem{claude2026}
+{Anthropic Claude}.
+\newblock {AI}-generated technical diagrams in {TikZ}, 2026.
+\newblock Vector diagrams generated with Claude.
+
+\bibitem{birchfield1998pixel}
+Stan Birchfield and Carlo Tomasi.
+\newblock A pixel dissimilarity measure that is insensitive to image sampling.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  20(4):401--406, 1998.
+
+\bibitem{boykov2001graphcuts}
+Yuri Boykov, Olga Veksler, and Ramin Zabih.
+\newblock Fast approximate energy minimization via graph cuts.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  23(11):1222--1239, 2001.
+
+\bibitem{bradski2000opencv}
+Gary Bradski.
+\newblock The {OpenCV} library.
+\newblock {\em Dr. Dobb's Journal of Software Tools}, 25(11):120--126, 2000.
+
+\bibitem{fua1993parallel}
+Pascal Fua.
+\newblock A parallel stereo algorithm that produces dense depth maps and
+  preserves image features.
+\newblock {\em Machine Vision and Applications}, 6(1):35--49, 1993.
+
+\bibitem{geiger2012we}
+Andreas Geiger, Philip Lenz, and Raquel Urtasun.
+\newblock Are we ready for autonomous driving? {The} {KITTI} vision benchmark
+  suite.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 3354--3361, 2012.
+
+\bibitem{gemini2026}
+{Google Gemini}.
+\newblock {AI}-generated technical diagrams in {TikZ}, 2026.
+\newblock Vector diagrams generated with Gemini.
+
+\bibitem{hartley2003multiple}
+Richard Hartley and Andrew Zisserman.
+\newblock {\em Multiple View Geometry in Computer Vision}.
+\newblock Cambridge University Press, 2nd edition, 2003.
+
+\bibitem{heinzler2019weather}
+Robin Heinzler, Philipp Schindler, J{\"u}rgen Seekircher, Werner Ritter, and
+  Wilhelm Stork.
+\newblock Weather influence and classification with automotive {Lidar} sensors.
+\newblock In {\em 2019 IEEE Intelligent Vehicles Symposium (IV)}, pages
+  1527--1534. IEEE, 2019.
+
+\bibitem{hirschmuller2008sgm}
+Heiko Hirschm{\"u}ller.
+\newblock Stereo processing by semiglobal matching and mutual information.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  30(2):328--341, 2008.
+
+\bibitem{hobrough1959automatic}
+Gilbert~L. Hobrough.
+\newblock Automatic stereo plotting.
+\newblock {\em Photogrammetric Engineering}, 25(5):763--769, 1959.
+
+\bibitem{levine1973computer}
+Martin~D. Levine, Douglas~A. O'Handley, and Gary~M. Yagi.
+\newblock Computer determination of depth maps.
+\newblock {\em Computer Graphics and Image Processing}, 2(2):131--150, 1973.
+
+\bibitem{lhuillier2002quasidense}
+Maxime Lhuillier and Long Quan.
+\newblock Match propagation for image-based modeling and rendering.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  24(8):1140--1146, 2002.
+
+\bibitem{lipson2021raftstereo}
+Lahav Lipson, Zachary Teed, and Jia Deng.
+\newblock {RAFT-Stereo}: Multilevel recurrent field transforms for stereo
+  matching.
+\newblock In {\em International Conference on 3D Vision (3DV)}, pages 218--227,
+  2021.
+
+\bibitem{min2014fgs}
+Dongbo Min, Sunghwan Choi, Jiangbo Lu, Bumsub Ham, Kwanghoon Sohn, and Minh~N.
+  Do.
+\newblock Fast global image smoothing based on weighted least squares.
+\newblock {\em IEEE Transactions on Image Processing}, 23(12):5638--5653, 2014.
+
+\bibitem{ohta1985dp}
+Yuichi Ohta and Takeo Kanade.
+\newblock Stereo by intra- and inter-scanline search using dynamic programming.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  PAMI-7(2):139--154, 1985.
+
+\bibitem{scharstein2014middlebury}
+Daniel Scharstein, Heiko Hirschm{\"u}ller, York Kitajima, Greg Krathwohl, Nera
+  Ne{\v{s}}i{\'c}, Xi~Wang, and Porter Westling.
+\newblock High-resolution stereo datasets with subpixel-accurate ground truth.
+\newblock In {\em Pattern Recognition (GCPR 2014)}, volume 8753 of {\em Lecture
+  Notes in Computer Science}, pages 31--42. Springer, 2014.
+
+\bibitem{scharstein2002taxonomy}
+Daniel Scharstein and Richard Szeliski.
+\newblock A taxonomy and evaluation of dense two-frame stereo correspondence
+  algorithms.
+\newblock {\em International Journal of Computer Vision}, 47(1--3):7--42, 2002.
+
+\bibitem{schonberger2018learning}
+Johannes~L. Sch{\"o}nberger, Sudipta~N. Sinha, and Marc Pollefeys.
+\newblock Learning to fuse proposals from multiple scanline optimizations in
+  semi-global matching.
+\newblock In {\em Proceedings of the European Conference on Computer Vision
+  (ECCV)}, pages 758--775. Springer, 2018.
+
+\bibitem{seki2017sgm}
+Akihito Seki and Marc Pollefeys.
+\newblock {SGM-Nets}: Semi-global matching with neural networks.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 231--240, 2017.
+
+\bibitem{szeliski2022cv}
+Richard Szeliski.
+\newblock {\em Computer Vision: Algorithms and Applications}.
+\newblock Springer, 2nd edition, 2022.
+
+\bibitem{wen2025foundationstereo}
+Bowen Wen, Matthew Trepte, Joseph Aribido, Jan Kautz, Orazio Gallo, and Stan
+  Birchfield.
+\newblock {FoundationStereo}: Zero-shot stereo matching.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}, pages 5249--5260, 2025.
+
+\bibitem{wheatstone1838contributions}
+Charles Wheatstone.
+\newblock {Contributions to the Physiology of Vision.---Part the First. On Some
+  Remarkable, and Hitherto Unobserved, Phenomena of Binocular Vision}.
+\newblock {\em Philosophical Transactions of the Royal Society of London},
+  128:371--394, 1838.
+
+\bibitem{zabih1994census}
+Ramin Zabih and John Woodfill.
+\newblock Non-parametric local transforms for computing visual correspondence.
+\newblock In {\em Computer Vision -- ECCV '94}, volume 801 of {\em Lecture
+  Notes in Computer Science}, pages 151--158. Springer, 1994.
+
+\bibitem{zbontar2016stereo}
+Jure {\v{Z}}bontar and Yann LeCun.
+\newblock Stereo matching by training a convolutional neural network to compare
+  image patches.
+\newblock {\em Journal of Machine Learning Research}, 17(65):1--32, 2016.
+
+\end{thebibliography}

@@ -8,6 +8,7 @@
     python -m bench run -a opencv_sgbm_3way scratch_census_sgm4 --repeats 5
     python -m bench run -d synthetic:3 --threads 1
     python -m bench run -d notebooks/practice --downscale 6 -a opencv learned
+    python -m bench run -a scratch_census_sgm8_lrfill --into 20261112-050312
     python -m bench explain                               # report for the latest run
     python -m bench explain results/20261105-035941 --pdf --open
 """
@@ -82,6 +83,21 @@ def _cmd_run(args: argparse.Namespace) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
+    args.dataset_given = args.dataset is not None
+    if args.dataset is None:
+        args.dataset = "middlebury"
+    into = None
+    if args.into:
+        into = Path(args.into)
+        if not into.is_dir():
+            # Accept a bare run id such as `20261112-050312`.
+            into = Path(args.out) / args.into
+        if not (into / "results.csv").exists():
+            print(f"error: {args.into} is not a run folder (no results.csv)",
+                  file=sys.stderr)
+            return 2
+        _adopt_run_settings(args, into)
+
     args.dataset = _dataset_spec(args.dataset)
     # A path that exists wins over a spec keyword, so a folder that happens
     # to be called `synth` is still read from disk.
@@ -137,15 +153,46 @@ def _cmd_run(args: argparse.Namespace) -> int:
         out_dir=Path(args.out),
     )
 
-    results, out_dir = run_benchmark(pairs, specs, config)
+    results, out_dir = run_benchmark(pairs, specs, config, into=into)
     summary = write_all(results, out_dir)
 
     print(f"\nSummary: {summary}")
     print(f"Figures: {out_dir / 'figures'}")
-    n_bad = sum(c.status != "ok" for c in results)
+    n_bad = int((results["status"] != "ok").sum())
     if n_bad:
         print(f"({n_bad} cell(s) skipped or failed -- see the summary)")
     return 0
+
+
+def _adopt_run_settings(args: argparse.Namespace, run_dir: Path) -> None:
+    """Make an appended run match the run it joins, so its rows compare fairly.
+
+    The timing settings come from ``run.json`` and the scenes from
+    ``results.csv``; an explicit ``-d`` still wins for the scenes.
+    """
+    import json
+
+    import pandas as pd
+
+    meta_path = run_dir / "run.json"
+    cfg = json.loads(meta_path.read_text()).get("config", {}) if meta_path.exists() else {}
+    for key in ("repeats", "warmup", "threads", "eval_region", "max_volume_gb"):
+        if key in cfg:
+            setattr(args, key, cfg[key])
+    args.no_figures = not cfg.get("save_figures", True)
+
+    if args.dataset_given:
+        return
+    scenes = list(pd.read_csv(run_dir / "results.csv")["scene"].drop_duplicates())
+    if scenes and all(s.startswith("middlebury/") for s in scenes):
+        args.dataset = "middlebury:" + ",".join(s.split("/", 1)[1] for s in scenes)
+    else:
+        raise SystemExit(
+            f"error: cannot tell the dataset of {run_dir} from its scenes; "
+            "pass it with -d"
+        )
+    print(f"Adding to {run_dir} (repeats={args.repeats}, warmup={args.warmup}, "
+          f"threads={args.threads}, {len(scenes)} scene(s))")
 
 
 def _cmd_sweep(args: argparse.Namespace) -> int:
@@ -279,9 +326,15 @@ def build_parser() -> argparse.ArgumentParser:
         "Default: all.",
     )
     pr.add_argument(
-        "-d", "--dataset", default="middlebury",
+        "-d", "--dataset", default=None,
         help="middlebury[:Scene,...] | synthetic[:N] | a folder path. "
         "Default: middlebury.",
+    )
+    pr.add_argument(
+        "--into", default=None, metavar="RUN",
+        help="add the selected algorithms to an existing run (a folder or a "
+        "run id under --out) using its scenes and timing settings, then "
+        "rebuild its report. Rows of re-run algorithms are replaced.",
     )
     pr.add_argument("--limit", type=int, default=None,
                     help="use at most this many scenes")
